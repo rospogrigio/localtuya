@@ -201,6 +201,13 @@ def flow_schema(dps):
 class LocaltuyaClimate(LocalTuyaEntity, ClimateEntity):
     """Tuya climate device."""
 
+    # Home Assistant reads these in ClimateEntity.state_attributes; default them
+    # so devices without range setpoints don't raise AttributeError (#1559).
+    _attr_target_temperature_high = None
+    _attr_target_temperature_low = None
+    _attr_native_target_temperature_high = None
+    _attr_native_target_temperature_low = None
+
     def __init__(
         self,
         device,
